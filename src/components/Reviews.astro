@@ -1,0 +1,74 @@
+---
+import { shop } from '../data/shop';
+import Icon from './Icon.astro';
+
+const reviews = [
+  {
+    name: 'Дарья Заманова',
+    initial: 'Д',
+    date: '9 августа',
+    text: 'Отличный магазин! Большой выбор сувениров и подарков, особенно много интересного с символикой Шуи. Всё красиво, сотрудники приветливые. Обязательно загляну ещё!',
+  },
+  {
+    name: 'Антон Кондратьев',
+    initial: 'А',
+    date: '8 сентября',
+    text: 'Всё отлично, покупаю тут не первый раз Шуйские сувениры. Большой выбор на любой вкус и кошелёк, дешевле аналогичных магазинов по той же улице.',
+  },
+  {
+    name: 'Dima',
+    initial: 'D',
+    date: '8 августа',
+    text: 'Магазин уютный, приятный глазу, большой ассортимент украшений… приятно удивлён наличием хрусталя, вкусно пахнущего Шуйского мыла. Остались довольны доброжелательным, знающим толк в своём деле персоналом.',
+  },
+];
+
+const stars = [0, 1, 2, 3, 4];
+---
+
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="reviews-head" data-reveal>
+      <div class="section-head">
+        <p class="eyebrow">Отзывы</p>
+        <h2>Что говорят покупатели</h2>
+        <p class="section-lead">Настоящие отзывы из профиля магазина на Яндекс.Картах.</p>
+      </div>
+
+      <div class="rating-box" aria-label={`Рейтинг ${shop.rating} из 5 на Яндекс.Картах`}>
+        <span class="rating-num" aria-hidden="true">{shop.rating}</span>
+        <div>
+          <div class="stars" aria-hidden="true">
+            {stars.map((i) => <Icon name="star" size={17} class={i < 4 ? 'star-on' : 'star-off'} />)}
+          </div>
+          <p class="rating-caption">{shop.ratingsCount} оценок · {shop.reviewsCount} отзывов</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      {
+        reviews.map((review) => (
+          <figure class="review-card" data-reveal>
+            <Icon name="quote" size={26} class="review-quote" />
+            <blockquote class="review-text">{review.text}</blockquote>
+            <figcaption class="review-author">
+              <span class="avatar" aria-hidden="true">{review.initial}</span>
+              <span>
+                <span class="review-name">{review.name}</span>
+                <span class="review-meta">{review.date} · Яндекс.Карты</span>
+              </span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+
+    <div class="reviews-link" data-reveal>
+      <a class="text-link" href={shop.mapsUrl} target="_blank" rel="noopener noreferrer">
+        Все отзывы в Яндекс.Картах
+        <Icon name="arrow" size={18} />
+      </a>
+    </div>
+  </div>
+</section>

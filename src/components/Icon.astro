@@ -1,0 +1,47 @@
+---
+interface Props {
+  name: string;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 24, class: className } = Astro.props;
+
+const icons: Record<string, string> = {
+  phone:
+    '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  pin: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+  route: '<path d="M3 11l19-9-9 19-2-8-8-2z"/>',
+  star: '<path fill="currentColor" stroke="none" d="M12 2.5l2.94 5.96 6.56.96-4.75 4.63 1.12 6.55L12 17.5l-5.87 3.1 1.12-6.55L2.5 9.42l6.56-.96L12 2.5z"/>',
+  check: '<path d="M20 6L9 17l-5-5"/>',
+  gift: '<path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7c-1.6-3.2-6.2-3.2-6.2-.6C5.8 8.6 9.4 7 12 7z"/><path d="M12 7c1.6-3.2 6.2-3.2 6.2-.6C18.2 8.6 14.6 7 12 7z"/>',
+  sparkles:
+    '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/>',
+  gem: '<path d="M6 3h12l4 6-10 12L2 9l4-6z"/><path d="M2 9h20"/><path d="M10 3L8 9l4 12 4-12-2-6"/>',
+  vase: '<path d="M9 3h6"/><path d="M10 3c0 3-4 4.5-4 9a6 6 0 0 0 12 0c0-4.5-4-6-4-9"/><path d="M8 21h8"/>',
+  soap: '<path d="M12 2.7c3.5 4 6.3 7 6.3 10.6a6.3 6.3 0 0 1-12.6 0C5.7 9.7 8.5 6.7 12 2.7z"/><circle cx="18.5" cy="5.5" r="1.5"/>',
+  doll: '<circle cx="12" cy="6" r="3"/><path d="M12 9v3"/><path d="M7 21l1.5-6.5h7L17 21"/><path d="M9 14.5L6 12.5"/><path d="M15 14.5l3-2"/>',
+  landmark:
+    '<path d="M3 21h18"/><path d="M5 21V10l7-6 7 6v11"/><path d="M10 21v-5h4v5"/><path d="M5 10h14"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  quote:
+    '<path fill="currentColor" stroke="none" d="M9.6 6.5C6.4 7.6 4.8 10.3 4.8 14v3.5h5.4V11H7.5c.2-1.3 1-2.2 2.4-2.8l-.3-1.7zm9 0c-3.2 1.1-4.8 3.8-4.8 7.5v3.5h5.4V11h-2.7c.2-1.3 1-2.2 2.4-2.8l-.3-1.7z"/>',
+  arrow: '<path d="M7 17L17 7"/><path d="M7 7h10v10"/>',
+};
+
+const content = icons[name] ?? '';
+---
+
+<svg
+  class={className}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  set:html={content}
+/>

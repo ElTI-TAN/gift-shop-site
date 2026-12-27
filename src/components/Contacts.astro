@@ -1,0 +1,67 @@
+---
+import { shop } from '../data/shop';
+import Icon from './Icon.astro';
+---
+
+<section class="section" id="contacts">
+  <div class="container contact-grid">
+    <div class="contact-info" data-reveal>
+      <div class="section-head">
+        <p class="eyebrow">Контакты</p>
+        <h2>Как нас найти</h2>
+        <p class="section-lead">Магазин находится в центре Шуи, недалеко от Центрального рынка.</p>
+      </div>
+
+      <ul class="contact-list">
+        <li class="contact-item">
+          <span class="contact-icon"><Icon name="pin" size={22} /></span>
+          <span>
+            <span class="contact-label">Адрес</span>
+            <span class="contact-value">{shop.city}, {shop.street}</span>
+            <span class="contact-sub">{shop.landmark}</span>
+          </span>
+        </li>
+        <li class="contact-item">
+          <span class="contact-icon"><Icon name="phone" size={22} /></span>
+          <span>
+            <span class="contact-label">Телефон</span>
+            <a class="contact-value" href={shop.phoneHref}>{shop.phoneDisplay}</a>
+          </span>
+        </li>
+        <li class="contact-item">
+          <span class="contact-icon"><Icon name="clock" size={22} /></span>
+          <span>
+            <span class="contact-label">Часы работы</span>
+            <span class="contact-value">Уточняйте по телефону</span>
+            <span class="contact-sub">В праздники график может меняться</span>
+          </span>
+        </li>
+      </ul>
+
+      <div class="contact-actions">
+        <a class="btn btn-primary" href={shop.phoneHref}>
+          <Icon name="phone" size={20} />
+          Позвонить
+        </a>
+      </div>
+    </div>
+
+    <aside class="contact-panel" data-reveal>
+      <div>
+        <p class="contact-panel-label">Мы рядом</p>
+        <p class="contact-panel-address">{shop.street}</p>
+        <p class="contact-panel-sub"><Icon name="pin" size={18} /> {shop.city} · {shop.landmark}</p>
+      </div>
+      <div class="contact-panel-actions">
+        <a class="btn btn-gold" href={shop.routeUrl} target="_blank" rel="noopener noreferrer">
+          <Icon name="route" size={20} />
+          Построить маршрут
+        </a>
+        <a class="btn btn-outline-light" href={shop.mapsUrl} target="_blank" rel="noopener noreferrer">
+          Открыть в Яндекс.Картах
+          <Icon name="arrow" size={18} />
+        </a>
+      </div>
+    </aside>
+  </div>
+</section>

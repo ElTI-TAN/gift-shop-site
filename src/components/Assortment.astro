@@ -1,0 +1,64 @@
+---
+import Icon from './Icon.astro';
+
+const items = [
+  {
+    icon: 'gem',
+    title: 'Бижутерия и украшения',
+    text: 'Серьги, браслеты, колье и броши — большой выбор украшений на праздник и просто так.',
+  },
+  {
+    icon: 'vase',
+    title: 'Хрусталь и товары для интерьера',
+    text: 'Хрустальная посуда, вазы и изящные вещицы, которые украшают дом.',
+  },
+  {
+    icon: 'soap',
+    title: 'Шуйское мыло',
+    text: 'Ароматное мыло местного производства — приятный подарок из Шуи.',
+  },
+  {
+    icon: 'doll',
+    title: 'Куклы',
+    text: 'Куклы и другие милые подарки, которые приятно и дарить, и получать.',
+  },
+  {
+    icon: 'landmark',
+    title: 'Сувениры с символикой Шуи',
+    text: 'То, что приятно привезти из города: сувениры с символикой Шуи для гостей и близких.',
+  },
+  {
+    icon: 'gift',
+    title: 'Подарочная упаковка',
+    text: 'Упакуем подарок красиво и при вас — останется только вручить.',
+  },
+];
+---
+
+<section class="section" id="assortment">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">Ассортимент</p>
+      <h2>Что есть в магазине</h2>
+      <p class="section-lead">
+        Большой выбор на любой вкус и кошелёк — от небольшого сувенира до подарка в дом.
+      </p>
+    </div>
+
+    <div class="assort-grid">
+      {
+        items.map((item) => (
+          <article class="assort-card" data-reveal>
+            <span class="assort-icon"><Icon name={item.icon} size={26} /></span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="section-note" data-reveal>
+      Наличие и ассортимент уточняйте по телефону — в предпраздничные дни что-то может закончиться.
+    </p>
+  </div>
+</section>

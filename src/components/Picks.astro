@@ -1,0 +1,77 @@
+---
+import Icon from './Icon.astro';
+
+const picks = [
+  {
+    occasion: 'Коллеге, другу, учителю',
+    title: 'Небольшой презент',
+    budget: 'до 500 ₽',
+    items: [
+      { name: 'Шуйское мыло', price: 'от 120 ₽' },
+      { name: 'Сувенир с символикой Шуи', price: 'от 150 ₽' },
+      { name: 'Небольшая бижутерия', price: 'от 350 ₽' },
+    ],
+  },
+  {
+    occasion: 'Подруге, маме, сестре',
+    title: 'Приятный сюрприз',
+    budget: 'до 1 500 ₽',
+    items: [
+      { name: 'Бижутерия: серьги или браслет', price: 'от 400 ₽' },
+      { name: 'Набор Шуйского мыла', price: 'от 300 ₽' },
+      { name: 'Хрустальная вазочка', price: 'от 800 ₽' },
+    ],
+  },
+  {
+    occasion: 'Родителям, семье, на новоселье',
+    title: 'Подарок в дом',
+    budget: 'до 3 000 ₽',
+    items: [
+      { name: 'Хрустальная ваза', price: 'от 1 200 ₽' },
+      { name: 'Кукла в подарок', price: 'от 700 ₽' },
+      { name: 'Хрустальная посуда', price: 'от 900 ₽' },
+    ],
+  },
+];
+---
+
+<section class="section section--tint" id="picks">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">Что подарить</p>
+      <h2>Идеи для подарка</h2>
+      <p class="section-lead">
+        Три примерные подборки — помогут сориентироваться по бюджету и поводу.
+      </p>
+    </div>
+
+    <div class="picks-grid">
+      {
+        picks.map((pick) => (
+          <article class="pick-card" data-reveal>
+            <span class="pick-tag">Пример</span>
+            <p class="pick-occasion">{pick.occasion}</p>
+            <h3 class="pick-title">{pick.title}</h3>
+            <p class="pick-budget">{pick.budget}</p>
+            <ul class="pick-list">
+              {pick.items.map((item) => (
+                <li>
+                  <span>{item.name}</span>
+                  <span class="price">{item.price}</span>
+                </li>
+              ))}
+            </ul>
+            <p class="pick-foot">
+              <Icon name="check" size={16} />
+              Упакуем и подскажем, что выбрать
+            </p>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="section-note" data-reveal>
+      Цены и состав подборок — примеры для демонстрации. Актуальные цены и наличие уточняйте по телефону.
+    </p>
+  </div>
+</section>

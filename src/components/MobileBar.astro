@@ -1,0 +1,15 @@
+---
+import { shop } from '../data/shop';
+import Icon from './Icon.astro';
+---
+
+<div class="mobile-bar" aria-label="Быстрые действия">
+  <a class="btn btn-primary" href={shop.phoneHref}>
+    <Icon name="phone" size={20} />
+    Позвонить
+  </a>
+  <a class="btn btn-outline" href={shop.routeUrl} target="_blank" rel="noopener noreferrer">
+    <Icon name="route" size={20} />
+    Маршрут
+  </a>
+</div>

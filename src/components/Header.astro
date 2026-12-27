@@ -1,0 +1,28 @@
+---
+import { shop } from '../data/shop';
+import Icon from './Icon.astro';
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label={`${shop.name} — к началу страницы`}>
+      <span class="brand-mark"><Icon name="gift" size={22} /></span>
+      <span class="brand-text">
+        <span class="brand-name">{shop.name}</span>
+        <span class="brand-sub">Шуя · подарки и сувениры</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Разделы страницы">
+      <a href="#assortment">Ассортимент</a>
+      <a href="#picks">Что подарить</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <a class="header-phone" href={shop.phoneHref}>
+      <Icon name="phone" size={18} />
+      <span>{shop.phoneDisplay}</span>
+    </a>
+  </div>
+</header>
