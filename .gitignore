@@ -1,5 +1,7 @@
 # build output
 dist/
+local-site/
+local-site.zip
 .astro/
 
 # dependencies

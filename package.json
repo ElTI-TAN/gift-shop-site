@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:local": "node scripts/build-local.mjs",
     "preview": "astro preview"
   },
   "dependencies": {

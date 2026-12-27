@@ -24,14 +24,14 @@ const { title, description } = Astro.props;
 const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
-const canonical = new URL(base, Astro.site).href;
+const canonical = Astro.site ? new URL(base, Astro.site).href : undefined;
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Store',
   name: shop.name,
   description,
-  url: canonical,
+  ...(canonical ? { url: canonical } : {}),
   telephone: '+7-996-027-22-93',
   address: {
     '@type': 'PostalAddress',
@@ -64,7 +64,7 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <meta name="theme-color" content="#F7F1E7" />
     <meta property="og:type" content="website" />
@@ -72,7 +72,7 @@ const jsonLd = {
     <meta property="og:site_name" content={shop.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {canonical && <meta property="og:url" content={canonical} />}
     <meta name="twitter:card" content="summary" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>

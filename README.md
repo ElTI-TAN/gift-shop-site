@@ -12,9 +12,30 @@
 ```bash
 npm install
 npm run dev      # локальная разработка
-npm run build    # сборка в dist/
+npm run build    # сборка для GitHub Pages (base: /gift-shop-site) в dist/
 npm run preview  # предпросмотр сборки
 ```
+
+## Сборка для локального сервера
+
+```bash
+npm run build:local
+```
+
+Создаёт папку `local-site/` и архив `local-site.zip` с `index.html`, `_astro/` и
+`favicon.svg`. Пути в сборке абсолютные от корня сервера (`/`), поэтому:
+
+- **корень сервера** (например, `htdocs/`, `www/`, `python -m http.server` из папки
+  `local-site/`) — просто загрузите содержимое `local-site/` или распакуйте
+  `local-site.zip` в корень сайта;
+- **подпапка** (например, `http://localhost/gift-shop/`) — пересоберите с нужным
+  префиксом: `BASE_PATH=/gift-shop/ npm run build:local` (в PowerShell:
+  `$env:BASE_PATH='/gift-shop/'; npm run build:local`);
+- **свой домен** — `SITE_URL=https://example.ru BASE_PATH=/ npm run build:local`
+  (тогда в сборку попадёт canonical и `og:url`).
+
+Сборка для GitHub Pages (`npm run build`) при этом не меняется: без переменных
+окружения используется `base: /gift-shop-site`.
 
 ## Структура
 
@@ -26,6 +47,7 @@ src/
   components/           — секции лендинга
   styles/global.css     — все стили
 public/favicon.svg      — иконка сайта
+scripts/build-local.mjs — сборка статики для локального сервера (local-site/ + zip)
 .github/workflows/deploy.yml — деплой на GitHub Pages при пуше в main
 ```
 
