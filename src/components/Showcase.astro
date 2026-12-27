@@ -1,0 +1,137 @@
+---
+import { shop } from '../data/shop';
+import Icon from './Icon.astro';
+import ProductArt from './ProductArt.astro';
+import Underline from './Underline.astro';
+
+const products = [
+  {
+    art: 'soap',
+    tone: 'sand',
+    title: 'Шуйское мыло',
+    desc: 'Ароматное мыло местного производства. Приятный сувенир из Шуи.',
+    price: 'от 120 ₽',
+    tags: ['budget', 'shuya'],
+  },
+  {
+    art: 'souvenir',
+    tone: 'blue',
+    title: 'Сувенир с символикой Шуи',
+    desc: 'Магнит, тарелочка или брелок с видами города — то, что приятно привезти из Шуи.',
+    price: 'от 150 ₽',
+    tags: ['budget', 'shuya'],
+  },
+  {
+    art: 'jewelry',
+    tone: 'blush',
+    title: 'Бижутерия',
+    desc: 'Серьги, браслеты и колье — на праздник и просто так.',
+    price: 'от 400 ₽',
+    tags: ['budget'],
+  },
+  {
+    art: 'soap-set',
+    tone: 'cream',
+    title: 'Набор Шуйского мыла',
+    desc: 'Несколько ароматов в подарочной упаковке — готовый небольшой презент.',
+    price: 'от 300 ₽',
+    tags: ['budget', 'shuya'],
+  },
+  {
+    art: 'vase-small',
+    tone: 'blue',
+    title: 'Хрустальная вазочка',
+    desc: 'Изящная вещица для украшений, сладостей или маленького букета.',
+    price: 'от 800 ₽',
+    tags: ['mid', 'home'],
+  },
+  {
+    art: 'doll',
+    tone: 'blush',
+    title: 'Кукла в подарок',
+    desc: 'Кукла, которая порадует и ребёнка, и взрослого.',
+    price: 'от 700 ₽',
+    tags: ['mid'],
+  },
+  {
+    art: 'vase',
+    tone: 'cream',
+    title: 'Хрустальная ваза',
+    desc: 'Классика для дома и хороший подарок на новоселье.',
+    price: 'от 1 200 ₽',
+    tags: ['mid', 'home'],
+  },
+  {
+    art: 'tableware',
+    tone: 'sand',
+    title: 'Хрустальная посуда',
+    desc: 'Салатник, ваза или бокалы — хрусталь, который украшает стол.',
+    price: 'от 900 ₽',
+    tags: ['mid', 'home'],
+  },
+];
+
+const filters = [
+  { id: 'all', label: 'Все' },
+  { id: 'budget', label: 'до 500 ₽' },
+  { id: 'mid', label: 'до 1 500 ₽' },
+  { id: 'home', label: 'в дом' },
+  { id: 'shuya', label: 'шуйские сувениры' },
+];
+---
+
+<section class="section section--showcase" id="showcase">
+  <div class="container">
+    <div class="section-head section-head--center" data-reveal>
+      <p class="eyebrow">витрина</p>
+      <h2>Что можно <span class="u-mark">купить<Underline /></span></h2>
+      <p class="section-lead">
+        Примеры товаров и цен. Нажмите «Узнать наличие» — кнопка позвонит в магазин,
+        и мы подскажем, что есть в наличии, и упакуем покупку.
+      </p>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="Фильтр товаров" data-reveal>
+      {
+        filters.map((filter, index) => (
+          <button
+            type="button"
+            class:list={['filter-pill', { 'is-active': index === 0 }]}
+            data-filter={filter.id}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+          >
+            {filter.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="products-grid" id="products-grid">
+      {
+        products.map((product) => (
+          <article class="product-card" data-tags={product.tags.join(' ')} data-reveal>
+            <div class:list={['product-media', `product-media--${product.tone}`]}>
+              <span class="product-badge">пример</span>
+              <ProductArt name={product.art} />
+            </div>
+            <div class="product-body">
+              <h3 class="product-title">{product.title}</h3>
+              <p class="product-desc">{product.desc}</p>
+              <p class="product-price">{product.price}</p>
+              <a class="btn btn-primary product-btn" href={shop.phoneHref}>
+                <Icon name="phone" size={17} />
+                Узнать наличие
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="section-note section-note--center" data-reveal>
+      Товары, цены и изображения — примеры для демонстрации витрины.
+      Наличие и стоимость уточняйте по телефону{' '}
+      <a class="inline-link" href={shop.phoneHref}>{shop.phoneDisplay}</a>.
+    </p>
+  </div>
+</section>

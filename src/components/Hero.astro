@@ -1,60 +1,63 @@
 ---
 import { shop } from '../data/shop';
 import Icon from './Icon.astro';
-import GiftIllustration from './GiftIllustration.astro';
+import GiftBox from './GiftBox.astro';
+import Underline from './Underline.astro';
 ---
 
 <section class="hero" id="top">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow-pill">
-        <Icon name="pin" size={16} />
-        Шуя · рядом с Центральным рынком
-      </p>
-      <h1>Подарки и сувениры <em>в Шуе</em></h1>
-      <p class="hero-lead">
-        Украшения, хрусталь, Шуйское мыло, куклы и сувениры с символикой города.
-        Подберём подарок на любой вкус и кошелёк — и красиво упакуем при вас.
-      </p>
+  <div class="container hero-inner">
+    <p class="hero-eyebrow">
+      <span class="eyebrow-spark" aria-hidden="true">✦</span>
+      магазин подарков и сувениров
+      <span class="eyebrow-spark" aria-hidden="true">✦</span>
+    </p>
 
-      <div class="hero-actions">
-        <a class="btn btn-primary" href={shop.phoneHref}>
-          <Icon name="phone" size={20} />
-          Позвонить
-        </a>
-        <a class="btn btn-outline" href={shop.routeUrl} target="_blank" rel="noopener noreferrer">
-          <Icon name="route" size={20} />
-          Построить маршрут
-        </a>
-      </div>
+    <h1>
+      Подарки и сувениры<br />
+      <span class="u-mark">в Шуе<Underline /></span>
+    </h1>
 
-      <ul class="hero-trust" aria-label="Коротко о магазине">
-        <li><Icon name="gift" size={18} /> Упакуем при вас</li>
-        <li><Icon name="check" size={18} /> Большой выбор в наличии</li>
-        <li>
-          <a href="#reviews">
-            <Icon name="star" size={18} class="trust-star" />
-            {shop.rating} на Яндекс.Картах
-          </a>
-        </li>
-      </ul>
+    <p class="hero-lead">
+      Украшения, хрусталь, Шуйское мыло, куклы и сувениры с символикой города.
+      Подберём подарок на любой вкус и кошелёк — и красиво упакуем при вас.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href={shop.phoneHref}>
+        <Icon name="phone" size={18} />
+        Позвонить
+      </a>
+      <a class="btn btn-soft" href={shop.routeUrl} target="_blank" rel="noopener noreferrer">
+        <Icon name="route" size={18} />
+        Построить маршрут
+      </a>
     </div>
 
-    <div class="hero-art" aria-hidden="true">
-      <div class="gift-card">
-        <div class="gift-card-top">
-          <span class="gift-card-label">{shop.name}</span>
-        </div>
-        <GiftIllustration />
-        <div class="gift-card-bottom">Подарки · сувениры · упаковка</div>
+    <ul class="hero-trust" aria-label="Коротко о магазине">
+      <li><Icon name="gift" size={17} /> Упакуем при вас</li>
+      <li><Icon name="check" size={17} /> Большой выбор в наличии</li>
+      <li>
+        <a href="#reviews">
+          <Icon name="star" size={17} class="trust-star" />
+          {shop.rating} на Яндекс.Картах
+        </a>
+      </li>
+    </ul>
+
+    <div class="hero-art">
+      <div class="hero-note note-a">
+        <Icon name="clip" size={22} class="note-clip" />
+        <p class="note-title">большой выбор</p>
+        <p class="note-text">Подарков и сувениров хватит на любой вкус и кошелёк.</p>
       </div>
-      <div class="float-chip chip-a">
-        <span class="chip-icon"><Icon name="gift" size={18} /></span>
-        Упакуем при вас
-      </div>
-      <div class="float-chip chip-b">
-        <span class="chip-icon"><Icon name="sparkles" size={18} /></span>
-        Шуйские сувениры
+
+      <GiftBox />
+
+      <div class="hero-note note-b">
+        <Icon name="clip" size={22} class="note-clip" />
+        <p class="note-title">упакуем при вас</p>
+        <p class="note-text">Красиво оформим покупку — останется только вручить.</p>
       </div>
     </div>
   </div>

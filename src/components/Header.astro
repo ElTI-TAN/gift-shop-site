@@ -3,25 +3,32 @@ import { shop } from '../data/shop';
 import Icon from './Icon.astro';
 ---
 
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span>{shop.city} · {shop.street}</span>
+    <span class="topbar-dot" aria-hidden="true">✦</span>
+    <span>{shop.landmark}</span>
+    <span class="topbar-dot" aria-hidden="true">✦</span>
+    <span>рейтинг {shop.rating} на Яндекс.Картах</span>
+  </div>
+</div>
+
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="#top" aria-label={`${shop.name} — к началу страницы`}>
-      <span class="brand-mark"><Icon name="gift" size={22} /></span>
-      <span class="brand-text">
-        <span class="brand-name">{shop.name}</span>
-        <span class="brand-sub">Шуя · подарки и сувениры</span>
-      </span>
+      <span class="brand-word"><span>Мир</span> <em>подарков</em></span>
+      <span class="brand-sub">Шуя · подарки и сувениры</span>
     </a>
 
     <nav class="main-nav" aria-label="Разделы страницы">
       <a href="#assortment">Ассортимент</a>
-      <a href="#picks">Что подарить</a>
+      <a href="#showcase">Витрина</a>
       <a href="#reviews">Отзывы</a>
       <a href="#contacts">Контакты</a>
     </nav>
 
-    <a class="header-phone" href={shop.phoneHref}>
-      <Icon name="phone" size={18} />
+    <a class="btn btn-primary btn-sm header-phone" href={shop.phoneHref}>
+      <Icon name="phone" size={17} />
       <span>{shop.phoneDisplay}</span>
     </a>
   </div>

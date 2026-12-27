@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import Underline from './Underline.astro';
 
 const items = [
   {
@@ -37,9 +38,9 @@ const items = [
 
 <section class="section" id="assortment">
   <div class="container">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">Ассортимент</p>
-      <h2>Что есть в магазине</h2>
+    <div class="section-head section-head--center" data-reveal>
+      <p class="eyebrow">ассортимент</p>
+      <h2>Что есть <span class="u-mark">в магазине<Underline /></span></h2>
       <p class="section-lead">
         Большой выбор на любой вкус и кошелёк — от небольшого сувенира до подарка в дом.
       </p>
@@ -49,7 +50,7 @@ const items = [
       {
         items.map((item) => (
           <article class="assort-card" data-reveal>
-            <span class="assort-icon"><Icon name={item.icon} size={26} /></span>
+            <span class="assort-icon"><Icon name={item.icon} size={24} /></span>
             <h3>{item.title}</h3>
             <p>{item.text}</p>
           </article>
@@ -57,7 +58,7 @@ const items = [
       }
     </div>
 
-    <p class="section-note" data-reveal>
+    <p class="section-note section-note--center" data-reveal>
       Наличие и ассортимент уточняйте по телефону — в предпраздничные дни что-то может закончиться.
     </p>
   </div>

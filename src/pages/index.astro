@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import LastCall from '../components/LastCall.astro';
 import Assortment from '../components/Assortment.astro';
-import Picks from '../components/Picks.astro';
+import Showcase from '../components/Showcase.astro';
 import Reviews from '../components/Reviews.astro';
 import Contacts from '../components/Contacts.astro';
 import Footer from '../components/Footer.astro';
@@ -13,14 +13,14 @@ import MobileBar from '../components/MobileBar.astro';
 
 <Layout
   title="Мир подарков — магазин подарков и сувениров в Шуе | ул. Малахия Белова, 15"
-  description="Магазин подарков и сувениров «Мир подарков» в Шуе: бижутерия, хрусталь, Шуйское мыло, куклы, сувениры с символикой Шуи и подарочная упаковка. Рядом с Центральным рынком. Тел. +7 (996) 027-22-93."
+  description="Магазин подарков и сувениров «Мир подарков» в Шуе: бижутерия, хрусталь, Шуйское мыло, куклы, сувениры с символикой Шуи и подарочная упаковка. Витрина товаров, наличие уточняйте по телефону +7 (996) 027-22-93."
 >
   <Header />
   <main>
     <Hero />
     <LastCall />
     <Assortment />
-    <Picks />
+    <Showcase />
     <Reviews />
     <Contacts />
   </main>
@@ -28,6 +28,7 @@ import MobileBar from '../components/MobileBar.astro';
   <MobileBar />
 
   <script>
+    // Появление блоков при прокрутке
     const revealItems = document.querySelectorAll<HTMLElement>('[data-reveal]');
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -45,6 +46,26 @@ import MobileBar from '../components/MobileBar.astro';
         { threshold: 0.12, rootMargin: '0px 0px -36px 0px' },
       );
       revealItems.forEach((item) => observer.observe(item));
+    }
+
+    // Фильтр витрины
+    const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-pill'));
+    const productCards = Array.from(document.querySelectorAll<HTMLElement>('#products-grid .product-card'));
+
+    const applyFilter = (filter: string) => {
+      for (const button of filterButtons) {
+        const active = button.dataset.filter === filter;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      }
+      for (const card of productCards) {
+        const tags = (card.dataset.tags ?? '').split(' ');
+        card.hidden = filter !== 'all' && !tags.includes(filter);
+      }
+    };
+
+    for (const button of filterButtons) {
+      button.addEventListener('click', () => applyFilter(button.dataset.filter ?? 'all'));
     }
   </script>
 </Layout>

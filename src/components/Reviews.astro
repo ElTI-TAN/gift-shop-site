@@ -1,6 +1,7 @@
 ---
 import { shop } from '../data/shop';
 import Icon from './Icon.astro';
+import Underline from './Underline.astro';
 
 const reviews = [
   {
@@ -26,12 +27,12 @@ const reviews = [
 const stars = [0, 1, 2, 3, 4];
 ---
 
-<section class="section" id="reviews">
+<section class="section section--reviews" id="reviews">
   <div class="container">
     <div class="reviews-head" data-reveal>
-      <div class="section-head">
-        <p class="eyebrow">Отзывы</p>
-        <h2>Что говорят покупатели</h2>
+      <div class="section-head section-head--center">
+        <p class="eyebrow">отзывы</p>
+        <h2>Что говорят <span class="u-mark">покупатели<Underline /></span></h2>
         <p class="section-lead">Настоящие отзывы из профиля магазина на Яндекс.Картах.</p>
       </div>
 

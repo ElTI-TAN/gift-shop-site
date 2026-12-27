@@ -1,0 +1,135 @@
+---
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+---
+
+{
+  name === 'soap' && (
+    <svg viewBox="0 0 160 120" fill="none" aria-hidden="true">
+      <circle cx="124" cy="32" r="10" fill="#FFFFFF" fill-opacity=".55" stroke="#47627C" stroke-width="2" />
+      <circle cx="140" cy="52" r="5" fill="#FFFFFF" fill-opacity=".55" stroke="#47627C" stroke-width="2" />
+      <circle cx="30" cy="30" r="6" fill="#FFFFFF" fill-opacity=".55" stroke="#47627C" stroke-width="2" />
+      <rect x="46" y="24" width="72" height="34" rx="12" fill="#F3DDE0" stroke="#2A211C" stroke-width="2.4" />
+      <rect x="24" y="52" width="90" height="46" rx="15" fill="#FBF3E6" stroke="#2A211C" stroke-width="2.4" />
+      <ellipse cx="69" cy="75" rx="27" ry="13" fill="none" stroke="#9E2B35" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round" />
+      <path d="M122 86c8-10 18-11 24-7-6 8-16 12-24 7z" fill="#8FAECB" stroke="#2A211C" stroke-width="2" stroke-linejoin="round" />
+    </svg>
+  )
+}
+
+{
+  name === 'souvenir' && (
+    <svg viewBox="0 0 160 120" fill="none" aria-hidden="true">
+      <rect x="42" y="14" width="76" height="90" rx="10" fill="#FBF3E6" stroke="#2A211C" stroke-width="2.4" />
+      <rect x="50" y="22" width="60" height="74" rx="6" fill="none" stroke="#9E2B35" stroke-width="1.8" stroke-dasharray="3 4" />
+      <path d="M62 88h36M70 88V62l10-9 10 9v26" fill="#E1EAF2" stroke="#2A211C" stroke-width="2.2" stroke-linejoin="round" />
+      <path d="M75 88V78h10v10" fill="#9E2B35" stroke="#2A211C" stroke-width="2" />
+      <path d="M80 48v-7" stroke="#2A211C" stroke-width="2.2" stroke-linecap="round" />
+      <circle cx="80" cy="38" r="3.4" fill="#D9A441" />
+      <path d="M116 30c1.5 8 4 10.5 12 12-8 1.5-10.5 4-12 12-1.5-8-4-10.5-12-12 8-1.5 10.5-4 12-12z" fill="#D9A441" />
+    </svg>
+  )
+}
+
+{
+  name === 'jewelry' && (
+    <svg viewBox="0 0 160 120" fill="none" aria-hidden="true">
+      <path d="M36 18c6 26 20 40 44 40s38-14 44-40" stroke="#9E2B35" stroke-width="3" stroke-linecap="round" />
+      <circle cx="48" cy="40" r="4" fill="#D9A441" />
+      <circle cx="60" cy="52" r="4" fill="#D9A441" />
+      <circle cx="100" cy="52" r="4" fill="#D9A441" />
+      <circle cx="112" cy="40" r="4" fill="#D9A441" />
+      <path d="M80 58c9 10 9 18 0 24-9-6-9-14 0-24z" fill="#8FAECB" stroke="#2A211C" stroke-width="2.2" stroke-linejoin="round" />
+      <circle cx="80" cy="56" r="4" fill="#9E2B35" stroke="#2A211C" stroke-width="2" />
+      <path d="M46 84v10M114 84v10" stroke="#2A211C" stroke-width="2.2" stroke-linecap="round" />
+      <circle cx="46" cy="100" r="7" fill="#9E2B35" stroke="#2A211C" stroke-width="2.2" />
+      <circle cx="114" cy="100" r="7" fill="#8FAECB" stroke="#2A211C" stroke-width="2.2" />
+      <path d="M132 24c1.3 7 3.6 9.3 10.6 10.6-7 1.3-9.3 3.6-10.6 10.6-1.3-7-3.6-9.3-10.6-10.6 7-1.3 9.3-3.6 10.6-10.6z" fill="#D9A441" />
+    </svg>
+  )
+}
+
+{
+  name === 'soap-set' && (
+    <svg viewBox="0 0 160 120" fill="none" aria-hidden="true">
+      <circle cx="28" cy="34" r="6" fill="#FFFFFF" fill-opacity=".6" stroke="#47627C" stroke-width="2" />
+      <circle cx="136" cy="42" r="8" fill="#FFFFFF" fill-opacity=".6" stroke="#47627C" stroke-width="2" />
+      <rect x="30" y="44" width="100" height="52" rx="16" fill="#FBF3E6" stroke="#2A211C" stroke-width="2.4" />
+      <rect x="68" y="44" width="24" height="52" fill="#9E2B35" />
+      <path d="M68 44v52M92 44v52" stroke="#7E1F28" stroke-width="2.2" />
+      <path d="M80 44c-6-16-24-18-26-8-2 8 12 10 26 8zm0 0c6-16 24-18 26-8 2 8-12 10-26 8z" fill="#A8323C" stroke="#7E1F28" stroke-width="2.2" stroke-linejoin="round" />
+      <circle cx="80" cy="44" r="4.6" fill="#7E1F28" />
+      <path d="M42 76c4-4 9-4 13 0M105 76c4-4 9-4 13 0" stroke="#9E2B35" stroke-width="2" stroke-linecap="round" />
+    </svg>
+  )
+}
+
+{
+  name === 'vase-small' && (
+    <svg viewBox="0 0 160 120" fill="none" aria-hidden="true">
+      <path d="M60 92h40l7 11H53l7-11z" fill="#E1EAF2" stroke="#2A211C" stroke-width="2.4" stroke-linejoin="round" />
+      <path d="M80 74v18" stroke="#2A211C" stroke-width="2.4" />
+      <path d="M32 44c0 27 20 42 48 42s48-15 48-42H32z" fill="#DCE9F3" stroke="#2A211C" stroke-width="2.4" stroke-linejoin="round" />
+      <path d="M32 44h96" stroke="#2A211C" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M50 50l9 24M68 50l4 27M92 50l-4 27M110 50l-9 24" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity=".9" />
+      <path d="M80 48l8 12 8-12" stroke="#8FAECB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M130 20c1.6 9 4.6 12 13.6 13.6-9 1.6-12 4.6-13.6 13.6-1.6-9-4.6-12-13.6-13.6 9-1.6 12-4.6 13.6-13.6z" fill="#D9A441" />
+      <path d="M28 22c1.2 6.5 3.3 8.6 9.8 9.8-6.5 1.2-8.6 3.3-9.8 9.8-1.2-6.5-3.3-8.6-9.8-9.8 6.5-1.2 8.6-3.3 9.8-9.8z" fill="#8FAECB" />
+    </svg>
+  )
+}
+
+{
+  name === 'doll' && (
+    <svg viewBox="0 0 160 120" fill="none" aria-hidden="true">
+      <circle cx="80" cy="36" r="17" fill="#F3DDE0" stroke="#2A211C" stroke-width="2.4" />
+      <path d="M62 38c3-16 33-16 36 0l-5 3c-3-10-23-10-26 0z" fill="#9E2B35" stroke="#7E1F28" stroke-width="2" stroke-linejoin="round" />
+      <path d="M55 108c-2-30 7-48 25-48s27 18 25 48H55z" fill="#FBF3E6" stroke="#2A211C" stroke-width="2.4" stroke-linejoin="round" />
+      <circle cx="73" cy="38" r="2" fill="#2A211C" />
+      <circle cx="87" cy="38" r="2" fill="#2A211C" />
+      <path d="M76 45c2.5 2 5.5 2 8 0" stroke="#9E2B35" stroke-width="2" stroke-linecap="round" />
+      <circle cx="66" cy="43" r="3" fill="#F0B9BE" />
+      <circle cx="94" cy="43" r="3" fill="#F0B9BE" />
+      <circle cx="80" cy="80" r="13" fill="#E1EAF2" stroke="#2A211C" stroke-width="2" />
+      <circle cx="80" cy="80" r="4.5" fill="#9E2B35" />
+      <path d="M80 68v3M80 89v3M68 80h3M89 80h3" stroke="#9E2B35" stroke-width="2" stroke-linecap="round" />
+      <path d="M124 26c1.4 7.6 3.9 10.1 11.5 11.5-7.6 1.4-10.1 3.9-11.5 11.5-1.4-7.6-3.9-10.1-11.5-11.5 7.6-1.4 10.1-3.9 11.5-11.5z" fill="#D9A441" />
+    </svg>
+  )
+}
+
+{
+  name === 'vase' && (
+    <svg viewBox="0 0 160 120" fill="none" aria-hidden="true">
+      <path d="M63 110h34l5-9H58l5 9z" fill="#E1EAF2" stroke="#2A211C" stroke-width="2.4" stroke-linejoin="round" />
+      <path d="M80 80v21" stroke="#2A211C" stroke-width="2.4" />
+      <path d="M72 46V24M88 46V20M80 46V32" stroke="#47627C" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M70 46c-8-6-15-5-19 0 7 3 13 3 19 0z" fill="#8FAECB" stroke="#2A211C" stroke-width="2" stroke-linejoin="round" />
+      <circle cx="72" cy="20" r="10" fill="#9E2B35" stroke="#2A211C" stroke-width="2.2" />
+      <circle cx="90" cy="16" r="9" fill="#8FAECB" stroke="#2A211C" stroke-width="2.2" />
+      <circle cx="80" cy="32" r="7" fill="#F3DDE0" stroke="#2A211C" stroke-width="2.2" />
+      <path d="M50 46c-4 18 7 38 30 38s34-20 30-38H50z" fill="#DCE9F3" stroke="#2A211C" stroke-width="2.4" stroke-linejoin="round" />
+      <path d="M50 46h60" stroke="#2A211C" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M64 52l7 22M78 52l3 25M96 52l-4 22" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity=".9" />
+      <path d="M130 62c1.4 7.6 3.9 10.1 11.5 11.5-7.6 1.4-10.1 3.9-11.5 11.5-1.4-7.6-3.9-10.1-11.5-11.5 7.6-1.4 10.1-3.9 11.5-11.5z" fill="#D9A441" />
+    </svg>
+  )
+}
+
+{
+  name === 'tableware' && (
+    <svg viewBox="0 0 160 120" fill="none" aria-hidden="true">
+      <path d="M18 44c2 26 20 42 44 42s42-16 44-42H18z" fill="#DCE9F3" stroke="#2A211C" stroke-width="2.4" stroke-linejoin="round" />
+      <path d="M18 44h88" stroke="#2A211C" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M62 86v9M48 98h28" stroke="#2A211C" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M34 50l10 24M48 50l6 28M76 50l-6 28M90 50l-10 24" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity=".9" />
+      <path d="M118 34h30c0 16-6 25-15 25s-15-9-15-25z" fill="#DCE9F3" stroke="#2A211C" stroke-width="2.2" stroke-linejoin="round" />
+      <path d="M133 59v29M122 89h22" stroke="#2A211C" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M123 40c1 8 4.5 12 9 13" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity=".9" />
+      <path d="M132 84c1.2 6.5 3.3 8.6 9.8 9.8-6.5 1.2-8.6 3.3-9.8 9.8-1.2-6.5-3.3-8.6-9.8-9.8 6.5-1.2 8.6-3.3 9.8-9.8z" fill="#D9A441" />
+    </svg>
+  )
+}
